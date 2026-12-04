@@ -16,9 +16,13 @@
 .adm__stats .stat-card { flex: 1 1 160px; min-width: 0; }
 .adm__stats .stat-card strong { overflow-wrap: anywhere; }
 .adm__search { flex: 0 1 300px; min-width: 0; height: 40px; padding: 0 16px; background: var(--grey-bg); border-radius: var(--pill); font-size: 14px; }
-.adm .auth__msg { margin-bottom: 16px; }
+/* success / error messages; styled here because the login page's CSS (where .auth__msg lives)
+   is not loaded when /admin is opened directly */
+.adm .auth__msg { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--grey-bg); font-size: 14px; line-height: 20px; }
+.adm .auth__msg.is-error { color: #c01f1f; }
+.adm .auth__msg.is-ok { color: #057a27; }
 
-.adm__chips, .pform__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.adm__chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
   height: 36px; padding: 0 16px; border-radius: var(--pill);
@@ -56,31 +60,94 @@
 .aprod__price s { font-weight: 400; font-size: 13px; color: var(--text-40); }
 .aprod__btns { display: flex; gap: 8px; }
 
-/* Product form */
-.pform { display: flex; flex-direction: column; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; max-width: 860px; }
-.pform__title { font-size: 24px; }
-.pform__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Product form
+   Own class names (not .field/.chip from the login and product pages), so it looks the same
+   whether or not those pages' CSS has been loaded. */
+.pform {
+  display: flex; flex-direction: column; gap: 28px;
+  padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--white);
+}
+.pform__title { font-size: 28px; line-height: 1.15; margin-bottom: 4px; overflow-wrap: anywhere; }
+.pform__section { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pform__h { font-size: 18px; font-weight: 700; }
+.pform__help { font-size: 13px; line-height: 18px; color: var(--text-60); }
+.pform__help.is-warn { color: #c01f1f; }
+.pform__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.pform__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pform__field--wide { grid-column: 1 / -1; }
+.pform__label { font-size: 13px; color: var(--text-60); }
+
+/* every text box, number box, dropdown and textarea in the form */
+.pform input:not([type='color']):not([type='file']), .pform select, .pform textarea {
+  width: 100%; min-width: 0; height: 48px; padding: 0 16px;
+  background: var(--grey-bg); border: 0; border-radius: 12px; outline: 1px solid transparent;
+  font: inherit; font-size: 16px; color: var(--black);
+  transition: outline-color .15s;
+}
+.pform input:focus-visible, .pform select:focus-visible, .pform textarea:focus-visible { outline-color: var(--black); }
+.pform input::placeholder, .pform textarea::placeholder { color: var(--text-40); }
+.pform input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+.pform input[type='number']::-webkit-inner-spin-button, .pform input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.pform select {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.pform textarea { height: auto; min-height: 120px; padding: 14px 16px; line-height: 22px; resize: vertical; }
+
+/* picture tiles + link row (main pictures and every colour) */
 .pform__imgs { display: flex; gap: 12px; flex-wrap: wrap; }
-.pform__img { position: relative; width: 96px; height: 96px; }
+.pform__img, .pform__upload { position: relative; width: 96px; height: 96px; flex: none; border-radius: 12px; }
 .pform__img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: var(--card-bg); }
 .pform__img button {
-  position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--black); color: var(--white); font-size: 16px; line-height: 24px;
+  position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--black); color: var(--white); font-size: 15px; line-height: 1;
+  box-shadow: 0 0 0 2px var(--white);
 }
-.pform__upload { width: 96px; height: 96px; border: 1px dashed var(--text-40); border-radius: 12px; font-size: 14px; }
-.pform__url { display: flex; gap: 8px; }
-.pform__url input { flex: 1; height: 40px; padding: 0 16px; background: var(--grey-bg); border-radius: 12px; font-size: 14px; }
-.pform__colorbox { display: flex; flex-direction: column; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.pform__color { display: flex; gap: 8px; align-items: center; }
-.pform__imgs--small .pform__img, .pform__imgs--small .pform__upload { width: 64px; height: 64px; }
-.pform__imgs--small .pform__upload { font-size: 12px; }
-.pform__color input[type='color'] { width: 44px; height: 44px; padding: 2px; border-radius: 10px; background: var(--grey-bg); cursor: pointer; flex: none; }
-.pform__color input:not([type='color']) { flex: 1; height: 44px; padding: 0 14px; background: var(--grey-bg); border-radius: 12px; font-size: 16px; }
-.pform__x, .pform__add { font-size: 14px; text-decoration: underline; color: var(--text-60); align-self: flex-start; }
-.pform__color .pform__x { align-self: center; }
-.pform__hint { font-size: 13px; color: var(--text-60); }
-.pform__hint.is-warn { color: #c01f1f; }
-.pform__actions { display: flex; justify-content: flex-end; gap: 12px; }
+.pform__upload { border: 1px dashed var(--text-40); font-size: 14px; color: var(--text-60); }
+.pform__upload:hover { border-color: var(--black); color: var(--black); }
+.pform__url { display: flex; gap: 12px; align-items: center; }
+.pform__url input { flex: 1; }
+.pform__btn { height: 48px; padding: 0 24px; font-size: 14px; flex: none; }
+.pform__btn:disabled { opacity: .4; cursor: default; }
+
+/* colour cards */
+.pform__colors { display: flex; flex-direction: column; gap: 12px; }
+.pform__colorbox { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid #e5e5e5; border-radius: 16px; }
+.pform__color { display: flex; gap: 12px; align-items: center; }
+.pform__color input[type='color'] {
+  width: 48px; height: 48px; padding: 4px; flex: none; cursor: pointer;
+  border: 0; border-radius: 12px; background: var(--grey-bg);
+}
+.pform__color input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.pform__color input[type='color']::-webkit-color-swatch { border: 0; border-radius: 8px; }
+.pform__color input[type='color']::-moz-color-swatch { border: 0; border-radius: 8px; }
+.pform__color input:not([type='color']) { flex: 1; }
+.pform__x { flex: none; font-size: 14px; color: var(--text-60); text-decoration: underline; padding: 8px 4px; }
+.pform__x:hover { color: var(--black); }
+.pform__addcolor { align-self: flex-start; }
+
+/* filter colour and size toggles */
+.pform__pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pform__pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border-radius: var(--pill); background: var(--grey-bg); color: var(--black); font-size: 14px;
+  transition: background-color .15s;
+}
+.pform__pill:hover { background: #e4e4e4; }
+.pform__pill.is-on { background: var(--black); color: var(--white); }
+.pform__pill i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.pform__pill.is-on i { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+
+/* footer: stays at the bottom of the screen while the form is long */
+.pform__actions {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px;
+  margin: 0 -32px -32px; padding: 16px 32px; border-top: 1px solid var(--line);
+  background: var(--white); border-radius: 0 0 20px 20px;
+}
+.adm .pform__error { flex: 1 1 100%; margin: 0; }
+.pform__actions .pform__btn { min-width: 140px; }
 
 @media (max-width: 1023px) {
   .aorder__row { grid-template-columns: 1fr 1fr; row-gap: 12px; }
@@ -95,9 +162,17 @@
   .aprod__info { flex: 1 1 calc(100% - 90px); }
   .aprod__price { align-items: flex-start; }
   .aprod__btns { margin-left: auto; }
-  .pform { padding: 16px; border-radius: 16px; }
-  .pform__grid { grid-template-columns: 1fr; }
-  .pform__url { flex-direction: column; }
+  .pform { padding: 20px 16px; border-radius: 16px; gap: 24px; }
+  .pform__title { font-size: 22px; }
+  .pform__section { padding-top: 20px; }
+  .pform__grid { grid-template-columns: 1fr; gap: 16px; }
+  .pform__img, .pform__upload { width: 80px; height: 80px; }
+  .pform__url .pform__btn { padding: 0 18px; }
+  .pform__colorbox { padding: 14px; }
+  /* on a phone the stacked buttons would cover too much of the screen, so they sit at the end instead */
+  .pform__actions { position: static; flex-direction: column-reverse; align-items: stretch; margin: 0; padding: 20px 0 0; border-radius: 0; }
+  .pform__actions .pform__btn { width: 100%; }
+  .pform__error { order: 3; }
   .adm__search { flex: 1 1 100%; }
   .adm__stats .stat-card { flex: 1 1 calc(50% - 8px); padding: 16px; }
   .adm__stats .stat-card strong { font-size: 20px; }

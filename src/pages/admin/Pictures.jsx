@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { fileToDataUrl, resolveImage } from '../../lib/images';
 
 // Picture list for the product form: upload (shrunk to `size` px) or paste a link, with preview and remove
-export default function Pictures({ images, onChange, onError, max, size, small = false }) {
+export default function Pictures({ images, onChange, onError, max, size }) {
   const [url, setUrl] = useState('');
   const fileRef = useRef(null);
 
@@ -30,7 +30,7 @@ export default function Pictures({ images, onChange, onError, max, size, small =
 
   return (
     <>
-      <div className={`pform__imgs ${small ? 'pform__imgs--small' : ''}`}>
+      <div className="pform__imgs">
         {images.map((img, i) => (
           <div key={i} className="pform__img">
             <img src={resolveImage(img)} alt="" />
@@ -43,9 +43,9 @@ export default function Pictures({ images, onChange, onError, max, size, small =
       </div>
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={addFiles} />
       <div className="pform__url">
-        <input placeholder="or paste an image link (https://…)" aria-label="Image link" value={url} onChange={(e) => setUrl(e.target.value)}
+        <input placeholder="Paste image link (https://…)" aria-label="Image link" value={url} onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addUrl(); } }} />
-        <button type="button" className="btn btn--outline adm__small" onClick={addUrl}>Add link</button>
+        <button type="button" className="btn btn--outline pform__btn" onClick={addUrl}>Add link</button>
       </div>
     </>
   );

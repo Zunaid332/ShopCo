@@ -83,85 +83,93 @@ export default function ProductForm({ product, onSave, onCancel }) {
 
   return (
     <form className="pform" onSubmit={submit} noValidate>
-      <h3 className="pform__title">{product ? `Edit product: ${product.name}` : 'Add product'}</h3>
+      <h2 className="pform__title display">{product ? `Edit product: ${product.name}` : 'Add product'}</h2>
 
-      <div className="pform__grid">
-        <label className="field"><span>Name</span><input value={f.name} onChange={set('name')} maxLength={80} placeholder="e.g. Navy Polo" /></label>
-        <label className="field"><span>Price (৳)</span><input type="number" min="1" inputMode="numeric" value={f.price} onChange={set('price')} /></label>
-        <label className="field">
-          <span>Price before discount (৳, optional){pct ? ` – ${pct}% off` : ''}</span>
-          <input type="number" min="0" inputMode="numeric" value={f.oldPrice} onChange={set('oldPrice')} placeholder="Leave empty for no discount" />
-        </label>
-        <label className="field"><span>Stock (pieces)</span><input type="number" min="0" step="1" inputMode="numeric" value={f.stock} onChange={set('stock')} /></label>
-        <label className="field"><span>Category</span>
-          <select value={f.type} onChange={set('type')}>{TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
-        </label>
-        <label className="field"><span>Style</span>
-          <select value={f.style} onChange={set('style')}>{DRESS_STYLES.map((s) => <option key={s}>{s}</option>)}</select>
-        </label>
-        <label className="field"><span>Rating (0–5)</span><input type="number" min="0" max="5" step="0.5" value={f.rating} onChange={set('rating')} /></label>
-        <label className="field"><span>Show on homepage in</span>
-          <select value={f.featured} onChange={set('featured')}>
-            <option value="">Shop page only</option><option value="new">New Arrivals</option><option value="top">Top Selling</option>
-          </select>
-        </label>
-      </div>
+      <section className="pform__section">
+        <h3 className="pform__h">Basic info</h3>
+        <div className="pform__grid">
+          <label className="pform__field"><span className="pform__label">Name</span><input value={f.name} onChange={set('name')} maxLength={80} placeholder="e.g. Navy Polo" /></label>
+          <label className="pform__field"><span className="pform__label">Price (৳)</span><input type="number" min="1" inputMode="numeric" value={f.price} onChange={set('price')} /></label>
+          <label className="pform__field">
+            <span className="pform__label">Price before discount (৳, optional){pct ? ` – ${pct}% off` : ''}</span>
+            <input type="number" min="0" inputMode="numeric" value={f.oldPrice} onChange={set('oldPrice')} />
+            <small className="pform__help">Leave empty for no discount</small>
+          </label>
+          <label className="pform__field"><span className="pform__label">Stock (pieces)</span><input type="number" min="0" step="1" inputMode="numeric" value={f.stock} onChange={set('stock')} /></label>
+          <label className="pform__field"><span className="pform__label">Category</span>
+            <select value={f.type} onChange={set('type')}>{TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
+          </label>
+          <label className="pform__field"><span className="pform__label">Style</span>
+            <select value={f.style} onChange={set('style')}>{DRESS_STYLES.map((s) => <option key={s}>{s}</option>)}</select>
+          </label>
+          <label className="pform__field"><span className="pform__label">Rating (0–5)</span><input type="number" min="0" max="5" step="0.5" value={f.rating} onChange={set('rating')} /></label>
+          <label className="pform__field"><span className="pform__label">Show on homepage in</span>
+            <select value={f.featured} onChange={set('featured')}>
+              <option value="">Shop page only</option><option value="new">New Arrivals</option><option value="top">Top Selling</option>
+            </select>
+          </label>
+          <label className="pform__field pform__field--wide"><span className="pform__label">Description</span><textarea rows={4} value={f.description} onChange={set('description')} /></label>
+        </div>
+      </section>
 
-      <label className="field"><span>Description</span><textarea rows={3} value={f.description} onChange={set('description')} /></label>
-
-      <div className="field">
-        <span>Main pictures (up to 4) – these show the first colour</span>
+      <section className="pform__section">
+        <h3 className="pform__h">Pictures</h3>
+        <p className="pform__help">Up to 4 main pictures. They show the first colour.</p>
         <Pictures images={f.images} onChange={(images) => setF((s) => ({ ...s, images }))} onError={setError} max={4} size={800} />
-      </div>
+      </section>
 
-      <div className="field">
-        <span>Colours (up to 3 pictures each; a colour without pictures is shown to customers as “Not available”)</span>
-        {f.colors.map((c, i) => (
-          <div key={i} className="pform__colorbox">
-            <div className="pform__color">
-              <input type="color" value={HEX.test(c.hex) ? c.hex : '#888888'} onChange={(e) => setColor(i, { hex: e.target.value })} aria-label="Colour" />
-              <input value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} placeholder="Colour name" aria-label="Colour name" />
-              {f.colors.length > 1 && <button type="button" className="pform__x" onClick={() => setF((s) => ({ ...s, colors: s.colors.filter((_, j) => j !== i) }))}>Remove</button>}
+      <section className="pform__section">
+        <h3 className="pform__h">Colours</h3>
+        <p className="pform__help">Up to 3 pictures each. A colour without pictures is shown to customers as “Not available”.</p>
+        <div className="pform__colors">
+          {f.colors.map((c, i) => (
+            <div key={i} className="pform__colorbox">
+              <div className="pform__color">
+                <input type="color" value={HEX.test(c.hex) ? c.hex : '#888888'} onChange={(e) => setColor(i, { hex: e.target.value })} aria-label="Colour" />
+                <input value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} placeholder="Colour name" aria-label="Colour name" />
+                {f.colors.length > 1 && <button type="button" className="pform__x" onClick={() => setF((s) => ({ ...s, colors: s.colors.filter((_, j) => j !== i) }))}>Remove</button>}
+              </div>
+              <Pictures images={c.images} onChange={(images) => setColor(i, { images })} onError={setError} max={3} size={600} />
+              <p className={`pform__help ${!c.images.length && i > 0 ? 'is-warn' : ''}`}>
+                {c.images.length ? 'Has its own pictures.'
+                  : i === 0 ? 'First colour: uses the main pictures above.'
+                    : 'No pictures: customers will see this colour as “Not available”.'}
+              </p>
             </div>
-            <Pictures images={c.images} onChange={(images) => setColor(i, { images })} onError={setError} max={3} size={600} small />
-            <p className={`pform__hint ${!c.images.length && i > 0 ? 'is-warn' : ''}`}>
-              {c.images.length ? 'Has its own pictures.'
-                : i === 0 ? 'First colour: uses the main pictures above.'
-                  : 'No pictures: customers will see this colour as “Not available”.'}
-            </p>
-          </div>
-        ))}
+          ))}
+        </div>
         {f.colors.length < 5 && (
-          <button type="button" className="pform__add" onClick={() => setF((s) => ({ ...s, colors: [...s.colors, { name: '', hex: '#888888', images: [] }] }))}>+ Add colour</button>
+          <button type="button" className="btn btn--outline pform__btn pform__addcolor" onClick={() => setF((s) => ({ ...s, colors: [...s.colors, { name: '', hex: '#888888', images: [] }] }))}>+ Add colour</button>
         )}
-      </div>
+      </section>
 
-      <div className="field">
-        <span>Shop filter colours (so the product shows up when customers filter by colour)</span>
-        <div className="pform__chips">
+      <section className="pform__section">
+        <h3 className="pform__h">Shop filters</h3>
+        <p className="pform__help">Colours the product shows up under when customers filter the shop.</p>
+        <div className="pform__pills">
           {FILTER_COLORS.map((c) => (
-            <button key={c.name} type="button" className={`chip ${f.filterColors.includes(c.name) ? 'is-on' : ''}`}
+            <button key={c.name} type="button" aria-pressed={f.filterColors.includes(c.name)} className={`pform__pill ${f.filterColors.includes(c.name) ? 'is-on' : ''}`}
               onClick={() => setF((s) => ({ ...s, filterColors: toggle(s.filterColors, c.name) }))}>
               <i style={{ background: c.hex }} />{c.name}
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="field">
-        <span>Sizes</span>
-        <div className="pform__chips">
+      <section className="pform__section">
+        <h3 className="pform__h">Sizes</h3>
+        <div className="pform__pills">
           {SIZES.map((s) => (
-            <button key={s} type="button" className={`chip ${f.sizes.includes(s) ? 'is-on' : ''}`}
+            <button key={s} type="button" aria-pressed={f.sizes.includes(s)} className={`pform__pill ${f.sizes.includes(s) ? 'is-on' : ''}`}
               onClick={() => setF((x) => ({ ...x, sizes: SIZES.filter((z) => toggle(x.sizes, s).includes(z)) }))}>{s}</button>
           ))}
         </div>
-      </div>
+      </section>
 
-      {error && <p className="auth__msg is-error" role="alert">{error}</p>}
       <div className="pform__actions">
-        <button type="button" className="btn btn--outline adm__small" onClick={onCancel} disabled={busy}>Cancel</button>
-        <button type="submit" className="btn btn--black adm__small" disabled={busy}>{busy ? 'Saving…' : 'Save product'}</button>
+        {error && <p className="auth__msg is-error pform__error" role="alert">{error}</p>}
+        <button type="button" className="btn btn--outline pform__btn" onClick={onCancel} disabled={busy}>Cancel</button>
+        <button type="submit" className="btn btn--black pform__btn" disabled={busy}>{busy ? 'Saving…' : 'Save product'}</button>
       </div>
     </form>
   );
