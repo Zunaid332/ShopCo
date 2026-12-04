@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Stars } from '../../components/Rating';
+import { useAuth } from '../../context/AuthContext';
 import { productReviews } from '../../data/reviews';
 import verified from '../../assets/icons/verified.svg';
 import more from '../../assets/icons/more.svg';
@@ -51,6 +52,10 @@ function ReviewForm({ onSubmit, onCancel }) {
 }
 
 export default function Reviews() {
+  // admins manage the shop and can't review products (like they can't order)
+  // hidden until the role has loaded, so the button never flashes in for an admin on refresh
+  const { isAdmin, loading } = useAuth();
+  const canReview = !loading && !isAdmin;
   const [list, setList] = useState(productReviews);
   const [sort, setSort] = useState('latest');
   const [shown, setShown] = useState(() => (window.innerWidth < 768 ? 3 : 6));
@@ -79,11 +84,11 @@ export default function Reviews() {
             </select>
             <img src={chevron} alt="" />
           </label>
-          <button className="btn btn--black reviews__write" onClick={() => setWriting(true)}>Write a Review</button>
+          {canReview && <button className="btn btn--black reviews__write" onClick={() => setWriting(true)}>Write a Review</button>}
         </div>
       </div>
 
-      {writing && (
+      {writing && canReview && (
         <ReviewForm
           onCancel={() => setWriting(false)}
           onSubmit={(r) => { setList([r, ...list]); setSort('latest'); setWriting(false); }}
