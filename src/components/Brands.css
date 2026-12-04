@@ -1,0 +1,25 @@
+.brands { background: var(--black); }
+.brands__row { height: 122px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brands__logo { height: auto; flex-shrink: 1; min-width: 0; }
+.brands__logo--versace { width: 166.48px; }
+.brands__logo--zara { width: 91px; }
+.brands__logo--gucci { width: 156px; }
+.brands__logo--prada { width: 194px; }
+.brands__logo--calvin { width: 206.79px; }
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .brands__row { flex-wrap: wrap; justify-content: center; height: auto; padding: 32px var(--gutter); gap: 24px 40px; }
+  .brands__logo { transform: scale(.8); }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .brands__row { padding: 39px var(--gutter) 38px; gap: 20px 33px; }
+  .brands__logo { transform: none; }
+  .brands__logo--versace { width: 116.74px; }
+  .brands__logo--zara { width: 63.81px; }
+  .brands__logo--gucci { width: 109.39px; }
+  .brands__logo--prada { width: 127px; }
+  .brands__logo--calvin { width: 134.66px; }
+}

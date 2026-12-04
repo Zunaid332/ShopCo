@@ -1,0 +1,34 @@
+.pcard { display: flex; flex-direction: column; min-width: 0; }
+
+.pcard__img {
+  aspect-ratio: 295 / 298;
+  border-radius: 20px;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.pcard__img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.pcard:hover .pcard__img img { transform: scale(1.04); }
+
+.pcard__name {
+  margin: 16px 0 8px;
+  font-size: 20px; font-weight: 700; line-height: normal;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pcard .price { margin-top: 8px; }
+
+@media (max-width: 1023px) {
+  .pcard__name { font-size: 18px; }
+  .pcard .price { gap: 6px; flex-wrap: nowrap; }
+  .pcard .price__now, .pcard .price__old { font-size: 18px; }
+  .pcard .price__badge { width: auto; padding: 4px 8px; }
+}
+
+@media (max-width: 767px) {
+  .pcard__img { aspect-ratio: 198 / 200; border-radius: 13.424px; }
+  .pcard__name { margin: 10px 0 4px; font-size: 16px; }
+  .pcard .price { margin-top: 4px; }
+}

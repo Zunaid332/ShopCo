@@ -1,0 +1,10 @@
+.crumbs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 24px; font-size: 16px; line-height: normal; }
+.crumbs__item { display: inline-flex; align-items: center; gap: 4px; color: var(--text-60); }
+.crumbs__item a:hover { color: var(--black); }
+.crumbs__chev { width: 16px; height: 16px; transform: rotate(-90deg); opacity: .6; }
+.crumbs__current { color: var(--black); }
+
+@media (max-width: 767px) {
+  .crumbs { gap: 6px; padding-top: 20px; font-size: 14px; }
+  .crumbs__chev { width: 14px; height: 14px; }
+}

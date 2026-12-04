@@ -1,0 +1,110 @@
+/* Fonts */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../assets/fonts/Satoshi-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../assets/fonts/Satoshi-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../assets/fonts/Satoshi-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Design tokens (from Figma) */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --grey-bg: #f0f0f0;      /* inputs, chips, footer */
+  --card-bg: #f0eeed;      /* product image cards */
+  --hero-bg: #f2f0f1;
+  --red: #ff3333;
+  --red-10: rgba(255, 51, 51, 0.1);
+  --text-60: rgba(0, 0, 0, 0.6);
+  --text-40: rgba(0, 0, 0, 0.4);
+  --text-30: rgba(0, 0, 0, 0.3);
+  --line: rgba(0, 0, 0, 0.1);
+  --green: #01ab31;
+
+  --font-body: 'Satoshi', 'Noto Sans Bengali', system-ui, sans-serif;
+  /* Integral CF is a paid font; Archivo Black (wdth 102) matches its text widths within ~1% */
+  --font-display: 'Archivo Variable', 'Noto Sans Bengali', sans-serif;
+
+  --container: 1240px;
+  --gutter: 100px;
+  --pill: 62px;
+}
+
+@media (max-width: 1439px) { :root { --gutter: 40px; } }
+@media (max-width: 1023px) { :root { --gutter: 24px; } }
+@media (max-width: 767px)  { :root { --gutter: 16px; } }
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; border: 0; outline: 0; background: transparent; min-width: 0; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Helpers */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 102%;
+  font-variation-settings: 'wdth' 102;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: normal;
+}
+
+.trim { text-box: trim-both cap alphabetic; }
+
+.divider { height: 1px; background: var(--line); border: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 16px 54px;
+  border-radius: var(--pill);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity .2s, background-color .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn--black { background: var(--black); color: var(--white); }
+.btn--black:hover { opacity: .85; }
+.btn--outline { border: 1px solid var(--line); background: var(--white); }
+.btn--outline:hover { background: var(--grey-bg); }
+
+@media (max-width: 767px) {
+  .btn { font-size: 14px; }
+}

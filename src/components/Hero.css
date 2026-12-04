@@ -1,0 +1,65 @@
+.hero { background: var(--hero-bg); overflow: hidden; }
+.hero__inner { position: relative; min-height: 663px; }
+.hero__content { position: relative; z-index: 2; padding: 103px 0 116px; max-width: 600px; }
+.hero__title { font-size: 64px; line-height: 64px; max-width: 577px; text-box: trim-both cap alphabetic; }
+.hero__text { margin-top: 32px; max-width: 545px; font-size: 16px; line-height: 22px; color: var(--text-60); }
+.hero__btn { margin-top: 32px; width: 210px; }
+
+.hero__stats { display: flex; align-items: stretch; gap: 32px; margin-top: 48px; }
+.stat { display: flex; flex-direction: column; white-space: nowrap; }
+.stat strong { font-size: 40px; font-weight: 700; line-height: normal; margin-bottom: -2px; }
+.stat span { font-size: 16px; line-height: 22px; color: var(--text-60); }
+.stat__line { width: 1px; background: var(--line); }
+
+.hero__media {
+  position: absolute; top: 0; right: calc(var(--gutter) - 46px);
+  width: min(672px, 48vw); aspect-ratio: 2 / 3;
+}
+.hero__img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top center;
+  /* soften the photo edge into the hero background */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
+          mask-image: linear-gradient(to right, transparent 0, #000 14%);
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .hero__inner { min-height: 0; }
+  .hero__content { padding: 64px 0 80px; max-width: 52%; }
+  .hero__title { font-size: 48px; line-height: 50px; }
+  .hero__stats { gap: 20px; flex-wrap: wrap; }
+  .stat strong { font-size: 30px; }
+  .stat span { font-size: 14px; }
+  .hero__media { right: 0; width: 50%; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero__inner { padding: 0; }
+  .hero__content { max-width: none; padding: 40px var(--gutter) 0; }
+  .hero__title { font-size: 36px; line-height: 34px; max-width: 315px; }
+  .hero__text { margin-top: 20px; font-size: 14px; line-height: 20px; }
+  .hero__btn { margin-top: 24px; width: 100%; }
+
+  .hero__stats {
+    width: 278px; margin: 20px auto 0;
+    flex-wrap: wrap; justify-content: space-between; row-gap: 12px; column-gap: 0;
+  }
+  .stat strong { font-size: 24px; margin-bottom: -6px; }
+  .stat span { font-size: 12px; }
+  .stat__line { height: 52px; }
+  .stat__line--2 { display: none; }
+  .stat:last-child { margin: 0 auto; }
+
+  .hero__media {
+    position: relative; top: auto; right: auto;
+    width: 100%; height: 448px; aspect-ratio: auto;
+    margin-top: -6px; overflow: hidden;
+  }
+  .hero__img {
+    position: absolute; max-width: none;
+    width: 116.48%; height: 152.05%;
+    left: -9.51%; top: -6.95%;
+    object-fit: cover; object-position: top center;
+  }
+}

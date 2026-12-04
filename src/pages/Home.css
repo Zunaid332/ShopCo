@@ -1,0 +1,8 @@
+/* Space around the two product sections (from Figma) */
+.home__sections { padding-top: 72px; }
+.home__divider { margin: 64px 0; }
+
+@media (max-width: 767px) {
+  .home__sections { padding-top: 50px; }
+  .home__divider { margin: 40px 0; }
+}

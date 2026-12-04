@@ -1,0 +1,26 @@
+.price { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; line-height: normal; }
+.price__now { font-size: 24px; }
+.price__old { font-size: 24px; color: var(--text-40); text-decoration-thickness: from-font; }
+.price__badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 58px; padding: 6px 14px;
+  border-radius: var(--pill);
+  background: var(--red-10); color: var(--red);
+  font-size: 12px; font-weight: 500;
+}
+
+/* Product page */
+.price--pdp { gap: 12px; }
+.price--pdp .price__now, .price--pdp .price__old { font-size: 32px; }
+.price--pdp .price__old { color: var(--text-30); }
+.price--pdp .price__badge { width: auto; font-size: 16px; }
+
+@media (max-width: 767px) {
+  .price { gap: 5px; }
+  .price__now, .price__old { font-size: 20px; }
+  .price__badge { width: 42px; height: 20px; padding: 0; font-size: 10px; }
+
+  .price--pdp { gap: 10px; }
+  .price--pdp .price__now, .price--pdp .price__old { font-size: 24px; }
+  .price--pdp .price__badge { width: auto; height: auto; padding: 6px 12px; font-size: 14px; }
+}

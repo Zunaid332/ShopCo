@@ -1,0 +1,42 @@
+.sguide {
+  margin: auto;
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--black);
+}
+.sguide::backdrop { background: rgba(0, 0, 0, 0.45); }
+body:has(.sguide[open]) { overflow: hidden; }
+
+.sguide__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.sguide__title { font-size: 28px; }
+.sguide__close { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--grey-bg); flex: none; }
+.sguide__close img { filter: invert(1); } /* close.svg is white (made for the black top bar) */
+.sguide__sub { margin-top: 8px; font-size: 14px; color: var(--text-60); }
+
+.sguide__units { display: flex; gap: 8px; margin: 16px 0; }
+.sguide__units .chip { padding: 8px 18px; font-size: 14px; }
+
+.sguide__scroll { overflow-x: auto; }
+.sguide__table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: center; }
+.sguide__table th, .sguide__table td { padding: 12px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sguide__table thead th { font-weight: 500; color: var(--text-60); }
+.sguide__table th[scope='row'] { text-align: left; font-weight: 700; }
+.sguide__table thead th:first-child { text-align: left; }
+.sguide__table th small { margin-left: 4px; font-weight: 400; color: var(--text-60); }
+.sguide__table tr.is-active { background: var(--grey-bg); }
+
+.sguide__h { margin-top: 24px; font-size: 18px; font-weight: 700; }
+.sguide__tips { margin-top: 10px; display: grid; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text-60); }
+.sguide__tips strong { color: var(--black); font-weight: 500; }
+.sguide__note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+
+@media (max-width: 767px) {
+  .sguide { padding: 20px 16px; border-radius: 16px; }
+  .sguide__title { font-size: 22px; }
+  .sguide__table { font-size: 14px; }
+  .sguide__table th, .sguide__table td { padding: 10px 6px; }
+  .sguide__table th small { display: none; }
+}

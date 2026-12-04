@@ -1,0 +1,16 @@
+.stars { height: var(--star-h, 18.49px); width: auto; }
+
+.rating { display: flex; align-items: center; gap: 13px; }
+.rating__text { font-size: 14px; line-height: normal; white-space: nowrap; }
+.rating__text span { color: var(--text-60); }
+
+.rating--card { --star-h: 18.49px; }
+.rating--pdp { --star-h: 24.712px; gap: 16px; }
+.rating--pdp .rating__text { font-size: 16px; }
+
+@media (max-width: 767px) {
+  .rating--card { --star-h: 15.467px; gap: 11px; }
+  .rating--card .rating__text { font-size: 12px; }
+  .rating--pdp { --star-h: 18.668px; gap: 16px; }
+  .rating--pdp .rating__text { font-size: 14px; }
+}

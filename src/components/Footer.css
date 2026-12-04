@@ -1,0 +1,100 @@
+.footer {
+  margin-top: 80px;
+  --nl-split: 90px; /* where the grey footer starts behind the newsletter box */
+  background: linear-gradient(var(--white) var(--nl-split), var(--grey-bg) var(--nl-split));
+}
+
+/* Newsletter */
+.newsletter {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 36px 64px;
+  border-radius: 20px;
+  background: var(--black); color: var(--white);
+}
+.newsletter__title { font-size: 40px; line-height: 45px; max-width: 551px; }
+.newsletter__form { display: flex; flex-direction: column; gap: 14px; width: 349px; flex-shrink: 0; }
+.newsletter__input {
+  display: flex; align-items: center; gap: 12px;
+  height: 48px; padding: 12px 16px;
+  border-radius: var(--pill); background: var(--white); color: var(--black);
+  cursor: text;
+}
+.newsletter__input input { flex: 1; font-size: 16px; line-height: normal; }
+.newsletter__input input::placeholder { color: var(--text-40); }
+.newsletter__btn {
+  height: 46px; padding: 12px 16px;
+  border-radius: var(--pill); background: var(--white); color: var(--black);
+  font-size: 16px; font-weight: 500; line-height: normal;
+  transition: background-color .2s;
+}
+.newsletter__btn:hover { background: var(--grey-bg); }
+
+/* Footer */
+.footer__top {
+  display: flex; justify-content: space-between; gap: 32px;
+  padding: 50px 0;
+}
+.footer__brand { display: flex; flex-direction: column; width: 248px; flex-shrink: 0; }
+.footer__logo { font-size: 33.455px; line-height: 1; text-box: trim-both cap alphabetic; }
+.footer__about { margin: 25px 0 35px; font-size: 14px; line-height: 22px; color: var(--text-60); }
+.footer__socials { display: flex; gap: 12px; }
+.social { position: relative; width: 28px; height: 28px; transition: transform .2s; }
+.social:hover { transform: translateY(-2px); }
+.social__icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.footer__heading {
+  font-size: 16px; font-weight: 500; line-height: 18px;
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 26px;
+}
+.footer__col ul { display: flex; flex-direction: column; gap: 19px; }
+.footer__col a { display: block; font-size: 16px; line-height: 19px; color: var(--text-60); white-space: nowrap; }
+.footer__col a:hover { color: var(--black); }
+
+.footer__bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 0 82px;
+}
+.footer__copy { font-size: 14px; line-height: normal; color: var(--text-60); }
+.footer__badges { display: flex; align-items: flex-end; gap: 12px; }
+
+/* Figma badges are 46.6×30 with a drop shadow that bleeds outside the box */
+.badge { position: relative; display: block; width: 46.614px; height: 30.03px; }
+.badge img {
+  position: absolute; max-width: none;
+  top: -15.67%; bottom: -45.52%; left: -19.71%; right: -19.71%;
+  width: 139.42%; height: 161.19%;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .newsletter { flex-direction: column; align-items: stretch; padding: 32px; }
+  .newsletter__title { font-size: 36px; line-height: 40px; }
+  .newsletter__form { width: 100%; }
+  .footer { --nl-split: 140px; }
+  .footer__top { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 32px; }
+  .footer__brand { grid-column: 1 / -1; width: 100%; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .footer { --nl-split: 135px; margin-top: 50px; }
+  .newsletter { gap: 32px; padding: 32px 24px 28px; }
+  .newsletter__title { font-size: 32px; line-height: 35px; max-width: 297px; }
+  .newsletter__form { gap: 12px; }
+  .newsletter__input { height: 42px; }
+  .newsletter__input img { width: 20px; height: 20px; }
+  .newsletter__input input, .newsletter__btn { font-size: 14px; }
+  .newsletter__btn { height: 42px; }
+
+  .footer__top { grid-template-columns: 180px 1fr; row-gap: 24px; column-gap: 0; padding: 32px 0 40px; }
+  .footer__logo { font-size: 28.847px; }
+  .footer__about { margin: 14px 0 20px; line-height: 20px; }
+  .footer__heading { font-size: 14px; margin-bottom: 16px; }
+  .footer__col ul { gap: 16px; }
+  .footer__col a { font-size: 14px; line-height: 16px; }
+
+  .footer__bottom { flex-direction: column; padding: 16px 0 77px; }
+  .footer__badges { gap: 10.286px; }
+  .badge { width: 39.957px; height: 25.741px; }
+}
