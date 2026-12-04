@@ -42,6 +42,15 @@ function Protected({ admin = false, children }) {
   if (loading) return <Centered>Loading…</Centered>;
   if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   if (admin && !isAdmin) return <Navigate to="/" replace />;
+  if (!admin && isAdmin) return <Navigate to="/admin" replace />; // admins have no customer account
+  return children;
+}
+
+// Cart and checkout: open to guests and customers, but an admin can't buy, so they go to /admin
+function NoAdmin({ children }) {
+  const { loading, isAdmin } = useAuth();
+  if (loading) return <Centered>Loading…</Centered>;
+  if (isAdmin) return <Navigate to="/admin" replace />;
   return children;
 }
 
@@ -58,8 +67,8 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/shop" element={<Category />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/cart" element={<NoAdmin><Cart /></NoAdmin>} />
+                <Route path="/checkout" element={<NoAdmin><Checkout /></NoAdmin>} />
                 <Route path="/login" element={<Auth mode="login" />} />
                 <Route path="/signup" element={<Auth mode="signup" />} />
                 <Route path="/account" element={<Protected><Account /></Protected>} />

@@ -57,7 +57,7 @@ function ShopMenu() {
 }
 
 function AccountMenu({ count }) {
-  const { user, isAdmin, displayName, logout } = useAuth();
+  const { user, displayName, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const ref = useClickOutside(() => setOpen(false));
@@ -72,7 +72,6 @@ function AccountMenu({ count }) {
             <>
               <li className="account__hi">Hi, {displayName}</li>
               <li><Link to="/account">My Account</Link></li>
-              {isAdmin && <li><Link to="/admin">Admin Panel</Link></li>}
               <li><Link to="/cart">My Cart {count > 0 && `(${count})`}</Link></li>
               <li><button className="account__out" onClick={async () => { await logout(); navigate('/'); }}>Log Out</button></li>
             </>
@@ -89,9 +88,35 @@ function AccountMenu({ count }) {
   );
 }
 
+// Admins only manage the shop: logo, Admin and Log out, no search, cart or account menu
+function AdminHeader() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  return (
+    <>
+      <TopBar />
+      <header className="header">
+        <div className="container header__row">
+          <Link to="/" className="header__logo display">SHOP.CO</Link>
+          <nav className="header__admin" aria-label="Admin">
+            <Link to="/admin" className="nav__link">Admin</Link>
+            <button className="nav__link" onClick={async () => { await logout(); navigate('/'); }}>Log out</button>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
+}
+
 export default function Header() {
+  const { loading, isAdmin } = useAuth();
+  if (isAdmin) return <AdminHeader />;
+  return <ShopHeader pending={loading} />;
+}
+
+function ShopHeader({ pending }) {
   const { count } = useCart();
-  const { user, isAdmin, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [drawer, setDrawer] = useState(false);
   const [mobileSearch, setMobileSearch] = useState(false);
 
@@ -111,7 +136,8 @@ export default function Header() {
     <>
       <TopBar />
       <header className="header">
-        <div className="container header__row">
+        {/* while the login and role are loading only the logo shows, so an admin never sees the shop menus flash */}
+        <div className={`container header__row ${pending ? 'is-pending' : ''}`}>
           <button className="header__burger" aria-label="Open menu" onClick={() => setDrawer(true)}>
             <img src={hamburger} alt="" width="24" height="24" />
           </button>
@@ -163,7 +189,6 @@ export default function Header() {
             {user ? (
               <>
                 <Link to="/account">My Account</Link>
-                {isAdmin && <Link to="/admin">Admin Panel</Link>}
                 <Link to="/" onClick={logout}>Log Out</Link>
               </>
             ) : (

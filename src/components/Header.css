@@ -51,6 +51,8 @@
 .search input::placeholder { color: var(--text-40); }
 .search input::-webkit-search-cancel-button { display: none; }
 
+.header__row.is-pending > :not(.header__logo) { visibility: hidden; }
+.header__admin { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 .header__icons { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .header__cart { position: relative; display: block; }
 .header__badge {

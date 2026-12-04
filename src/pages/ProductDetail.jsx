@@ -6,6 +6,7 @@ import Rating from '../components/Rating';
 import Price from '../components/Price';
 import QtyControl from '../components/QtyControl';
 import ProductSection from '../components/ProductSection';
+import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { colorImages, findColor, firstAvailableColor, isColorAvailable, showNoImage, TYPES } from '../data/products';
 import { useProducts } from '../context/ProductsContext';
@@ -64,6 +65,7 @@ function Toast({ show, children }) {
 
 function ProductInfo({ product, color, onColorChange }) {
   const { add } = useCart();
+  const { isAdmin } = useAuth();
   const [size, setSize] = useState(product.sizes.includes('Large') ? 'Large' : product.sizes[0]);
   const [qty, setQty] = useState(1);
   const [toast, setToast] = useState(false);
@@ -132,12 +134,17 @@ function ProductInfo({ product, color, onColorChange }) {
       </div>
 
       <hr className="divider" />
-      <div className="pinfo__actions">
-        <QtyControl value={qty} onChange={setQty} />
-        {product.stock === 0
-          ? <button className="btn btn--black pinfo__add" disabled>Out of Stock</button>
-          : <button className="btn btn--black pinfo__add" onClick={onAdd}>Add to Cart</button>}
-      </div>
+      {isAdmin ? (
+        // admins can preview products but not buy them
+        <p className="pinfo__adminnote">Admins can't place orders. Use a customer account.</p>
+      ) : (
+        <div className="pinfo__actions">
+          <QtyControl value={qty} onChange={setQty} />
+          {product.stock === 0
+            ? <button className="btn btn--black pinfo__add" disabled>Out of Stock</button>
+            : <button className="btn btn--black pinfo__add" onClick={onAdd}>Add to Cart</button>}
+        </div>
+      )}
 
       <Toast show={toast}>
         Added to cart · <Link to="/cart">View Cart</Link>

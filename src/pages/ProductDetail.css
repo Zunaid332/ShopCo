@@ -60,6 +60,7 @@
 
 .pinfo__actions { display: flex; gap: 20px; }
 .pinfo__add { flex: 1; padding: 16px; }
+.pinfo__adminnote { padding: 14px 20px; border-radius: 62px; background: var(--grey-bg); font-size: 14px; color: var(--text-60); text-align: center; }
 .pinfo__add:disabled { opacity: .45; cursor: not-allowed; }
 
 .toast {

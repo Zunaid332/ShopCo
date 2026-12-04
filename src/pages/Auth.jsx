@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb';
 import { authMessage, useAuth } from '../context/AuthContext';
 import './Auth.css';
@@ -8,7 +8,6 @@ import './Auth.css';
 export default function Auth({ mode }) {
   const isSignup = mode === 'signup';
   const { user, loading, isAdmin, login, signUp, resetPassword } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
 
@@ -19,8 +18,9 @@ export default function Auth({ mode }) {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  // already signed in: go to the page they wanted, the admin panel for admins, else the account page
-  if (!loading && user) return <Navigate to={from ?? (isAdmin ? '/admin' : '/account')} replace />;
+  // Signed in (also right after the form below succeeds): once the role is known, admins always go
+  // to the admin panel; customers go to the page they wanted, else their account page
+  if (!loading && user) return <Navigate to={isAdmin ? '/admin' : (from && from !== '/admin' ? from : '/account')} replace />;
 
   const submit = async (e) => {
     e.preventDefault();
@@ -29,9 +29,9 @@ export default function Auth({ mode }) {
     if (form.password.length < 6) return setError('Password must be at least 6 characters.');
     setBusy(true);
     try {
+      // no navigate() here: the redirect above runs as soon as the role has loaded
       if (isSignup) await signUp(form.name.trim(), form.email.trim(), form.password);
       else await login(form.email.trim(), form.password);
-      navigate(from ?? '/account', { replace: true });
     } catch (err) {
       setError(authMessage(err));
       setBusy(false);

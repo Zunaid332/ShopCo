@@ -11,6 +11,14 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
+    // Same check, but false (instead of an error) when the user has no profile document,
+    // so it can be used inside "not admin" conditions without blocking customers
+    function signedInAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
     // Products: everyone can read, only the admin can change
     match /products/{id} {
       allow read: if true;
@@ -26,10 +34,11 @@ service cloud.firestore {
                     && request.resource.data.role == resource.data.role;
     }
 
-    // Orders: anyone can place one (guest checkout), only the owner or the admin can read it,
-    // only the admin can change it
+    // Orders: guests and customers can place one (a signed-in admin cannot), only the owner
+    // or the admin can read it, only the admin can change it
     match /orders/{id} {
-      allow create: if request.resource.data.status == 'Pending'
+      allow create: if !signedInAdmin()
+                    && request.resource.data.status == 'Pending'
                     && request.resource.data.total is number
                     && request.resource.data.items is list
                     && (request.resource.data.userId == null

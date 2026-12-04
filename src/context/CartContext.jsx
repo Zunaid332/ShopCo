@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import { useAuth } from './AuthContext';
 import { useProducts } from './ProductsContext';
 
 const CartContext = createContext(null);
@@ -45,6 +46,7 @@ export const PROMOS = { BANGLA10: 0.1, SHOPCO10: 0.1 }; // extra % off, applied 
 
 export function CartProvider({ children }) {
   const { getProduct } = useProducts();
+  const { isAdmin } = useAuth();
   const [lines, dispatch] = useReducer(reducer, undefined, load);
 
   useEffect(() => {
@@ -53,7 +55,8 @@ export function CartProvider({ children }) {
 
   const value = useMemo(() => {
     // lines whose product no longer exists (deleted by the admin) are skipped
-    const items = lines.map((l) => ({ ...l, product: getProduct(l.id) })).filter((l) => l.product);
+    // an admin can't buy: a cart left in this browser is ignored (but kept for the next customer or guest)
+    const items = isAdmin ? [] : lines.map((l) => ({ ...l, product: getProduct(l.id) })).filter((l) => l.product);
     const count = items.reduce((s, l) => s + l.qty, 0);
     const subtotal = items.reduce((s, l) => s + l.qty * l.product.price, 0);
     const discount = Math.round(subtotal * DISCOUNT_RATE);
@@ -65,12 +68,12 @@ export function CartProvider({ children }) {
       discount,
       delivery,
       total: subtotal - discount + delivery,
-      add: (id, size, color, qty = 1) => dispatch({ type: 'add', id, size, color, qty }),
+      add: (id, size, color, qty = 1) => { if (!isAdmin) dispatch({ type: 'add', id, size, color, qty }); },
       setQty: (key, qty) => dispatch({ type: 'setQty', key, qty }),
       remove: (key) => dispatch({ type: 'remove', key }),
       clear: () => dispatch({ type: 'clear' }),
     };
-  }, [lines, getProduct]);
+  }, [lines, getProduct, isAdmin]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
