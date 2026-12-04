@@ -7,7 +7,7 @@ import Price from '../components/Price';
 import QtyControl from '../components/QtyControl';
 import ProductSection from '../components/ProductSection';
 import { useCart } from '../context/CartContext';
-import { colorImages, TYPES } from '../data/products';
+import { colorImages, findColor, firstAvailableColor, isColorAvailable, showNoImage, TYPES } from '../data/products';
 import { useProducts } from '../context/ProductsContext';
 import { faqs } from '../data/reviews';
 import chevron from '../assets/icons/chevron-down.svg';
@@ -47,12 +47,12 @@ function Gallery({ images, name }) {
             onClick={() => setActive(i)}
             aria-label={`View image ${i + 1}`}
           >
-            <img src={view.src} alt="" style={{ transform: `scale(${view.zoom})`, transformOrigin: view.pos }} />
+            <img src={view.src} alt="" onError={showNoImage} style={{ transform: `scale(${view.zoom})`, transformOrigin: view.pos }} />
           </button>
         ))}
       </div>
       <div className="gallery__main">
-        <img src={v.src} alt={name} style={{ transform: `scale(${v.zoom})`, transformOrigin: v.pos }} />
+        <img src={v.src} alt={name} onError={showNoImage} style={{ transform: `scale(${v.zoom})`, transformOrigin: v.pos }} />
       </div>
     </div>
   );
@@ -92,20 +92,26 @@ function ProductInfo({ product, color, onColorChange }) {
       <div className="pinfo__block">
         <p className="pinfo__label trim">Select Colors: <span className="pinfo__value">{color}</span></p>
         <div className="swatches" role="radiogroup" aria-label="Color">
-          {product.colors.map((c) => (
-            <button
-              key={c.name}
-              role="radio"
-              aria-checked={color === c.name}
-              aria-label={c.name}
-              title={c.name}
-              className="swatch"
-              style={{ background: c.hex }}
-              onClick={() => onColorChange(c.name)}
-            >
-              {color === c.name && <CheckMark light={isLight(c.hex)} />}
-            </button>
-          ))}
+          {product.colors.map((c) => {
+            // a colour without its own photo can't be chosen
+            const available = isColorAvailable(product, c.name);
+            return (
+              <button
+                key={c.name}
+                role="radio"
+                aria-checked={color === c.name}
+                aria-disabled={!available}
+                disabled={!available}
+                aria-label={available ? c.name : `${c.name}, not available`}
+                title={available ? c.name : 'Not available'}
+                className={`swatch ${available ? '' : 'swatch--na'}`}
+                style={{ background: c.hex }}
+                onClick={() => available && onColorChange(c.name)}
+              >
+                {color === c.name && <CheckMark light={isLight(c.hex)} />}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -150,7 +156,7 @@ function Details({ product }) {
         <li><strong>Fabric:</strong> 100% Bangladeshi cotton, pre-shrunk</li>
         <li><strong>Fit:</strong> Regular fit, true to size</li>
         <li><strong>Made in:</strong> Bangladesh, with local artisans</li>
-        <li><strong>Available colours:</strong> {product.colors.map((c) => c.name).join(', ')}</li>
+        <li><strong>Available colours:</strong> {product.colors.filter((c) => isColorAvailable(product, c.name)).map((c) => c.name).join(', ')}</li>
       </ul>
     </div>
   );
@@ -189,14 +195,15 @@ function ProductPage({ id }) {
   const { ready, getProduct, products, alsoLike } = useProducts();
   const product = getProduct(id);
   const [tab, setTab] = useState('reviews');
-  const [colorName, setColorName] = useState(null); // null = the first colour
+  const [colorName, setColorName] = useState(null); // null = the first colour that has a photo
 
   // unknown id: wait for the product list to load, then go back to the shop
   if (!product) {
     return ready ? <Navigate to="/shop" replace /> : <main className="container" style={{ padding: '80px 0', textAlign: 'center' }}>Loading…</main>;
   }
 
-  const color = product.colors.find((c) => c.name === colorName) ?? product.colors[0];
+  const picked = colorName && findColor(product, colorName);
+  const color = picked && isColorAvailable(product, picked.name) ? picked : firstAvailableColor(product);
   const typeLabel = TYPES.find((t) => t.id === product.type)?.label ?? 'Shop';
   const related = alsoLike.some((p) => p.id === product.id)
     ? products.filter((p) => p.id !== product.id && p.type === product.type).slice(0, 4)

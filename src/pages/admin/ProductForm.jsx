@@ -110,12 +110,12 @@ export default function ProductForm({ product, onSave, onCancel }) {
       <label className="field"><span>Description</span><textarea rows={3} value={f.description} onChange={set('description')} /></label>
 
       <div className="field">
-        <span>Pictures (up to 4)</span>
+        <span>Main pictures (up to 4) – these show the first colour</span>
         <Pictures images={f.images} onChange={(images) => setF((s) => ({ ...s, images }))} onError={setError} max={4} size={800} />
       </div>
 
       <div className="field">
-        <span>Colours (each colour can have up to 2 pictures; without them the main pictures are shown)</span>
+        <span>Colours (up to 3 pictures each; a colour without pictures is shown to customers as “Not available”)</span>
         {f.colors.map((c, i) => (
           <div key={i} className="pform__colorbox">
             <div className="pform__color">
@@ -123,7 +123,12 @@ export default function ProductForm({ product, onSave, onCancel }) {
               <input value={c.name} onChange={(e) => setColor(i, { name: e.target.value })} placeholder="Colour name" aria-label="Colour name" />
               {f.colors.length > 1 && <button type="button" className="pform__x" onClick={() => setF((s) => ({ ...s, colors: s.colors.filter((_, j) => j !== i) }))}>Remove</button>}
             </div>
-            <Pictures images={c.images} onChange={(images) => setColor(i, { images })} onError={setError} max={2} size={600} small />
+            <Pictures images={c.images} onChange={(images) => setColor(i, { images })} onError={setError} max={3} size={600} small />
+            <p className={`pform__hint ${!c.images.length && i > 0 ? 'is-warn' : ''}`}>
+              {c.images.length ? 'Has its own pictures.'
+                : i === 0 ? 'First colour: uses the main pictures above.'
+                  : 'No pictures: customers will see this colour as “Not available”.'}
+            </p>
           </div>
         ))}
         {f.colors.length < 5 && (

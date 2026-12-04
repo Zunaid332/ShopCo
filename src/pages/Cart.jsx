@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb';
 import { useCart, DISCOUNT_RATE, PROMOS } from '../context/CartContext';
-import { colorImages, formatBDT } from '../data/products';
+import { colorImages, formatBDT, showNoImage } from '../data/products';
 import trash from '../assets/icons/trash.svg';
 import minus from '../assets/icons/minus-sm.svg';
 import plus from '../assets/icons/plus-sm.svg';
@@ -16,7 +16,7 @@ function CartLine({ line }) {
   return (
     <li className="cline">
       <Link to={`/product/${product.id}`} className="cline__img">
-        <img src={colorImages(product, color)[0]} alt={`${product.name}, ${color}`} />
+        <img src={colorImages(product, color)[0]} alt={`${product.name}, ${color}`} onError={showNoImage} />
       </Link>
       <div className="cline__body">
         <div className="cline__info">

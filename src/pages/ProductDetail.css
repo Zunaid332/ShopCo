@@ -39,6 +39,13 @@
   transition: transform .15s;
 }
 .swatch:hover { transform: scale(1.06); }
+/* colour with no photo: faded, crossed out, not clickable */
+.swatch.swatch--na { position: relative; opacity: .35; cursor: not-allowed; }
+.swatch.swatch--na:hover { transform: none; }
+.swatch--na::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), var(--black) calc(50% - 1px), var(--black) calc(50% + 1px), transparent calc(50% + 1px));
+}
 .swatch__check { width: 37px; height: 37px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }

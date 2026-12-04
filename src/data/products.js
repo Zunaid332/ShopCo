@@ -1,4 +1,4 @@
-import { resolveImage } from '../lib/images';
+import { PLACEHOLDER, resolveImage } from '../lib/images';
 
 // bundled photo in src/assets/img, by file name without .webp
 const img = (name) => resolveImage(`asset:${name}.webp`);
@@ -29,9 +29,9 @@ export const DRESS_STYLES = ['Casual', 'Formal', 'Party', 'Gym'];
 
 const STANDARD_SIZES = ['Small', 'Medium', 'Large', 'X-Large'];
 
-// Prices are in Taka (BDT). `colors` are the swatches on the product page; a colour can have its own
-// `images`, otherwise the product's main `images` are shown. `filterColors` are the shop filter
-// colours the product should appear under.
+// Prices are in Taka (BDT). `colors` are the swatches on the product page. The main `images` show the
+// first colour; every other colour needs its own `images`, or it is shown as "Not available".
+// `filterColors` are the shop filter colours the product should appear under.
 export const products = [
   {
     id: 'black-graphic-t-shirt',
@@ -223,10 +223,41 @@ export const shopOrder = byId([
   'blue-printed-shirt',
 ]);
 
-// The photos for one colour of a product, or the main photos if that colour has none
+// ---- Colour photos ----
+// The product's main `images` show its FIRST colour. Any other colour needs its own `images`;
+// a colour without them has no photo and is shown as "Not available".
+
+// "Bottle Green" matches "bottle green" and "BottleGreen"
+const colorKey = (name) => String(name ?? '').toLowerCase().replace(/\s+/g, '');
+export const findColor = (product, name) => product.colors.find((c) => colorKey(c.name) === colorKey(name));
+
+// Shown instead of a missing or broken picture (never another colour's photo)
+export const NO_IMAGE = PLACEHOLDER;
+
+// The photos of one colour, or [] if that colour has none
+export function colorPhotos(product, colorName) {
+  const color = findColor(product, colorName);
+  if (!color) return [];
+  if (color.images?.length) return color.images;
+  const isFirst = colorKey(product.colors[0]?.name) === colorKey(color.name);
+  return isFirst ? product.images.filter((src) => src && src !== PLACEHOLDER) : [];
+}
+
+export const isColorAvailable = (product, colorName) => colorPhotos(product, colorName).length > 0;
+
+// Colour selected when the product page opens
+export const firstAvailableColor = (product) =>
+  product.colors.find((c) => isColorAvailable(product, c.name)) ?? product.colors[0];
+
+// Photos for the gallery, cart and order lines; a "No image" picture if the colour has none
 export const colorImages = (product, colorName) => {
-  const own = product.colors.find((c) => c.name === colorName)?.images;
-  return own?.length ? own : product.images;
+  const photos = colorPhotos(product, colorName);
+  return photos.length ? photos : [NO_IMAGE];
+};
+
+// <img onError={showNoImage}> swaps a picture that fails to load for the "No image" picture
+export const showNoImage = (e) => {
+  if (e.currentTarget.src !== NO_IMAGE) e.currentTarget.src = NO_IMAGE;
 };
 
 export const discountPct = (p) => (p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0);

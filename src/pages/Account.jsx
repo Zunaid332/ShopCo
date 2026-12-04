@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb';
 import { useAuth } from '../context/AuthContext';
 import { useProducts } from '../context/ProductsContext';
-import { colorImages, formatBDT } from '../data/products';
+import { colorImages, formatBDT, showNoImage } from '../data/products';
 import { firestoreMessage } from '../lib/errors';
 import { formatDate, orderNumber, statusClass, watchMyOrders } from '../lib/orders';
 import './Account.css';
@@ -70,7 +70,7 @@ export default function Account() {
                   const p = getProduct(it.id);
                   return (
                     <li key={i} className="order__item">
-                      {p && <img src={colorImages(p, it.color)[0]} alt="" />}
+                      {p && <img src={colorImages(p, it.color)[0]} alt="" onError={showNoImage} />}
                       <span className="order__iname">{it.name}<small>{it.size} · {it.color} · ×{it.qty}</small></span>
                       <span>{formatBDT(it.price * it.qty)}</span>
                     </li>
