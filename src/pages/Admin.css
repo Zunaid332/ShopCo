@@ -13,6 +13,10 @@
   padding: 16px 20px; margin-bottom: 16px; border-radius: 16px; background: var(--grey-bg);
 }
 .adm__note p { flex: 1 1 280px; font-size: 14px; }
+.adm__stats .stat-card { flex: 1 1 160px; min-width: 0; }
+.adm__stats .stat-card strong { overflow-wrap: anywhere; }
+.adm__search { flex: 0 1 300px; min-width: 0; height: 40px; padding: 0 16px; background: var(--grey-bg); border-radius: var(--pill); font-size: 14px; }
+.adm .auth__msg { margin-bottom: 16px; }
 
 .adm__chips, .pform__chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
@@ -45,6 +49,7 @@
 .aprod img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: var(--card-bg); flex: none; }
 .aprod__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .aprod__info span { font-size: 13px; color: var(--text-60); }
+.aprod__info .aprod__out { color: #c01f1f; font-weight: 500; }
 .aprod__name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aprod__name:hover { text-decoration: underline; }
 .aprod__price { display: flex; flex-direction: column; align-items: flex-end; }
@@ -91,4 +96,7 @@
   .pform { padding: 16px; border-radius: 16px; }
   .pform__grid { grid-template-columns: 1fr; }
   .pform__url { flex-direction: column; }
+  .adm__search { flex: 1 1 100%; }
+  .adm__stats .stat-card { flex: 1 1 calc(50% - 8px); padding: 16px; }
+  .adm__stats .stat-card strong { font-size: 20px; }
 }

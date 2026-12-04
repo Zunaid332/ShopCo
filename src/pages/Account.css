@@ -34,6 +34,7 @@
 /* order status chip (also used in the admin panel) */
 .badge-status { padding: 6px 14px; border-radius: var(--pill); font-size: 13px; font-weight: 500; background: var(--grey-bg); white-space: nowrap; }
 .s-pending { background: var(--grey-bg); color: var(--black); }
+.s-processing { background: #dbeafe; color: #1d4ed8; }
 .s-confirmed { background: #dbeafe; color: #1d4ed8; }
 .s-shipped { background: #e9defc; color: #5b21b6; }
 .s-delivered { background: rgba(1, 171, 49, .12); color: #057a27; }

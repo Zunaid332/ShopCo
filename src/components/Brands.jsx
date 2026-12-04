@@ -15,7 +15,7 @@ const BRANDS = [
 
 export default function Brands() {
   return (
-    <div className="brands">
+    <div className="brands" id="brands">
       <div className="container brands__row">
         {BRANDS.map((b) => (
           <img key={b.name} src={b.src} alt={b.name} className={`brands__logo brands__logo--${b.cls}`} />

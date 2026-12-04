@@ -134,7 +134,7 @@ function CheckoutForm() {
             <div className="checkout__grid">
               {field('name', 'Full name', { autoComplete: 'name', placeholder: 'Your full name' })}
               {field('phone', 'Mobile number', { type: 'tel', autoComplete: 'tel', placeholder: '01XXXXXXXXX' })}
-              {field('email', 'Email (optional)', { type: 'email', autoComplete: 'email', placeholder: 'you@example.com' })}
+              {field('email', 'Email (optional)', { type: 'email', autoComplete: 'email', placeholder: 'Your email address' })}
               <label className={`field ${errors.district ? 'has-error' : ''}`}>
                 <span>District</span>
                 <select value={form.district} onChange={set('district')}>

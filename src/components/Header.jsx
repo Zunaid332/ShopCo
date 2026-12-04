@@ -104,7 +104,7 @@ export default function Header() {
   const navLinks = [
     { to: '/shop?sale=1', label: 'On Sale' },
     { to: '/shop?sort=newest', label: 'New Arrivals' },
-    { to: '/shop', label: 'Brands' },
+    { to: '/#brands', label: 'Brands' }, // scrolls to the brand logos strip on the home page
   ];
 
   return (

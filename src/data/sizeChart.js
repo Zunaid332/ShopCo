@@ -1,6 +1,6 @@
 // Garment measurements in inches, in the S / M / L / XL style used by Bangladeshi clothing brands.
 // Chest is measured all the way around the garment under the arms, length from the top of the
-// shoulder to the hem. These are demo numbers for a regular fit.
+// shoulder to the hem. These are typical numbers for a regular fit.
 
 // Size names used in the shop -> the short labels printed on Bangladeshi size tags
 export const SIZE_LABELS = {

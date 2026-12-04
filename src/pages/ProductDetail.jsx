@@ -128,7 +128,9 @@ function ProductInfo({ product, color, onColorChange }) {
       <hr className="divider" />
       <div className="pinfo__actions">
         <QtyControl value={qty} onChange={setQty} />
-        <button className="btn btn--black pinfo__add" onClick={onAdd}>Add to Cart</button>
+        {product.stock === 0
+          ? <button className="btn btn--black pinfo__add" disabled>Out of Stock</button>
+          : <button className="btn btn--black pinfo__add" onClick={onAdd}>Add to Cart</button>}
       </div>
 
       <Toast show={toast}>

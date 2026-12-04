@@ -26,30 +26,39 @@ export function authMessage(err) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [profile, setProfile] = useState(null); // document users/{uid}: name, email, role
-  const [loading, setLoading] = useState(true);
+  const [authReady, setAuthReady] = useState(false);
+  // users/{uid} document (name, email, role) and the uid it was loaded for
+  const [profile, setProfile] = useState(null);
+  const [profileUid, setProfileUid] = useState(null);
 
   useEffect(() => onAuthStateChanged(auth, async (u) => {
     setUser(u);
+    setAuthReady(true);
     if (!u) {
       setProfile(null);
-      setLoading(false);
+      setProfileUid(null);
       return;
     }
+    let data = null;
     try {
       const snap = await getDoc(doc(db, 'users', u.uid));
-      // keep what sign-up just saved if the document is not readable yet
-      setProfile((prev) => (snap.exists() ? snap.data() : prev));
+      data = snap.exists() ? snap.data() : null;
     } catch (err) {
       console.warn('Could not read the user profile', err.code);
     }
-    setLoading(false);
+    // keep what sign-up just saved for this same user if the document is not readable yet
+    setProfile((prev) => data ?? (prev?.email === u.email ? prev : null));
+    setProfileUid(u.uid);
   }), []);
+
+  // Still loading until we know who is logged in AND their role has been read.
+  // Without the second part an admin would be sent away from /admin on refresh or right after login.
+  const loading = !authReady || (user !== null && profileUid !== user.uid);
 
   const value = useMemo(() => ({
     user,
     loading,
-    isAdmin: profile?.role === 'admin',
+    isAdmin: !loading && profile?.role === 'admin',
     displayName: profile?.name || user?.displayName || user?.email?.split('@')[0] || '',
 
     async signUp(name, email, password) {
@@ -58,6 +67,7 @@ export function AuthProvider({ children }) {
       const data = { name, email, role: 'customer', createdAt: Date.now() };
       await setDoc(doc(db, 'users', cred.user.uid), data);
       setProfile(data);
+      setProfileUid(cred.user.uid);
     },
     login: (email, password) => signInWithEmailAndPassword(auth, email, password),
     logout: () => signOut(auth),

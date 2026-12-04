@@ -4,7 +4,8 @@ import Breadcrumb from '../components/Breadcrumb';
 import { useAuth } from '../context/AuthContext';
 import { useProducts } from '../context/ProductsContext';
 import { colorImages, formatBDT } from '../data/products';
-import { fetchMyOrders, formatDate, orderNumber } from '../lib/orders';
+import { firestoreMessage } from '../lib/errors';
+import { formatDate, orderNumber, statusClass, watchMyOrders } from '../lib/orders';
 import './Account.css';
 
 export default function Account() {
@@ -14,15 +15,14 @@ export default function Account() {
   const [orders, setOrders] = useState(null); // null = loading
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    let alive = true;
-    fetchMyOrders(user.uid)
-      .then((list) => alive && setOrders(list))
-      .catch(() => alive && setError('Could not load your orders. Please try again later.'));
-    return () => { alive = false; };
-  }, [user.uid]);
+  // Live: when the shop changes an order's status it updates here without a reload
+  useEffect(() => watchMyOrders(
+    user.uid,
+    (list) => { setOrders(list); setError(''); },
+    (err) => setError(firestoreMessage(err, 'Loading your orders')),
+  ), [user.uid]);
 
-  const spent = (orders ?? []).filter((o) => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
+  const spent = (orders ?? []).filter((o) => o.status !== 'Cancelled').reduce((s, o) => s + (Number(o.total) || 0), 0);
 
   return (
     <main>
@@ -63,10 +63,10 @@ export default function Account() {
                   <strong className="order__no">{orderNumber(o.id)}</strong>
                   <span className="order__date">{formatDate(o.createdAt)}</span>
                 </div>
-                <span className={`badge-status s-${o.status.toLowerCase()}`}>{o.status}</span>
+                <span className={`badge-status ${statusClass(o.status)}`}>{o.status}</span>
               </div>
               <ul className="order__items">
-                {o.items.map((it, i) => {
+                {(o.items ?? []).map((it, i) => {
                   const p = getProduct(it.id);
                   return (
                     <li key={i} className="order__item">
@@ -78,7 +78,7 @@ export default function Account() {
                 })}
               </ul>
               <div className="order__bottom">
-                <span>Deliver to {o.customer.district} · {o.payment}</span>
+                <span>Deliver to {o.customer?.district} · {o.payment}</span>
                 <strong>Total {formatBDT(o.total)}</strong>
               </div>
             </li>

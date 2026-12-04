@@ -53,6 +53,7 @@
 
 .pinfo__actions { display: flex; gap: 20px; }
 .pinfo__add { flex: 1; padding: 16px; }
+.pinfo__add:disabled { opacity: .45; cursor: not-allowed; }
 
 .toast {
   position: fixed; left: 50%; bottom: 32px; z-index: 50;

@@ -2,11 +2,12 @@
 // The text is loosely based on how Bangladeshi online shops describe their
 // policies. It is not legal advice.
 
+// Fill in the shop's real phone number and email here; empty values are not shown on the site.
 const SUPPORT = {
-  phone: '+880 1700-000000',
-  email: 'support@shopco.example',
+  phone: '',
+  email: '',
   hours: 'Saturday to Thursday, 10:00 AM – 8:00 PM',
-  address: 'House 00, Road 00, Dhanmondi, Dhaka 1205, Bangladesh',
+  address: 'Dhaka, Bangladesh',
 };
 
 export const INFO_PAGES = {
@@ -23,11 +24,7 @@ export const INFO_PAGES = {
         'Honest product photos and size details',
         'Cash on Delivery everywhere in Bangladesh',
       ] },
-      { h: 'Business information', list: [
-        'Trade Licence: DEMO-000000 (Dhaka South City Corporation)',
-        'Digital Business ID (DBID): DEMO-0000',
-        `Office: ${SUPPORT.address}`,
-      ] },
+      { h: 'Office', p: SUPPORT.address },
     ],
     cta: { label: 'Shop Now', to: '/shop' },
   },
@@ -59,7 +56,7 @@ export const INFO_PAGES = {
         '4. We call you to confirm the order.',
         '5. Your parcel is shipped and you pay the delivery person in cash.',
       ] },
-      { h: 'Order status', p: 'Every order moves through these steps: Pending → Confirmed → Shipped → Delivered. You can see the status in My Account.' },
+      { h: 'Order status', p: 'Every order moves through these steps: Pending → Processing → Delivered. You can see the status in My Account.' },
     ],
     cta: { label: 'Start Shopping', to: '/shop' },
   },
@@ -73,7 +70,7 @@ export const INFO_PAGES = {
         'Social Media & Content Intern (Part-time)',
         'Delivery Coordinator (Full-time, Dhaka)',
       ] },
-      { h: 'How to apply', p: `Send your CV to ${SUPPORT.email} with the job title in the subject line. We only contact shortlisted candidates.` },
+      { h: 'How to apply', p: 'Contact our Customer Support team and mention the job you are applying for. We only contact shortlisted candidates.' },
     ],
   },
 
@@ -84,11 +81,11 @@ export const INFO_PAGES = {
     intro: 'Need help with an order, a size or a return? Contact us.',
     sections: [
       { h: 'Contact us', list: [
-        `Phone: ${SUPPORT.phone}`,
-        `Email: ${SUPPORT.email}`,
+        SUPPORT.phone && `Phone: ${SUPPORT.phone}`,
+        SUPPORT.email && `Email: ${SUPPORT.email}`,
         `Hours: ${SUPPORT.hours}`,
-        `Address: ${SUPPORT.address}`,
-      ] },
+        `Office: ${SUPPORT.address}`,
+      ].filter(Boolean) },
       { h: 'Before you contact us', p: 'Please keep your order number ready. You can find it in My Account under "My orders".' },
       { h: 'Still not solved?', p: 'Under the Consumer Rights Protection Act, 2009 you can also file a complaint with the Directorate of National Consumer Rights Protection (DNCRP). Hotline: 16121.' },
     ],
@@ -146,7 +143,7 @@ export const INFO_PAGES = {
         'We never sell your personal information.',
       ] },
       { h: 'Who we share it with', p: 'Only our delivery partner (your name, phone and address, to deliver the parcel), or a government authority if Bangladeshi law requires it.' },
-      { h: 'Your rights', p: `You can ask us to see, correct or delete your data at any time by emailing ${SUPPORT.email}.` },
+      { h: 'Your rights', p: 'You can ask us to see, correct or delete your data at any time by contacting our Customer Support team.' },
       { h: 'Security', p: 'Your account and orders are stored securely with Google Firebase. Passwords are never stored in plain text.' },
     ],
   },
@@ -159,7 +156,7 @@ export const INFO_PAGES = {
       { h: 'Do I need an account to order?', p: 'No. You can order as a guest, but with an account you can see all your orders in one place.' },
       { h: 'How do I create an account?', p: 'Open the Sign Up page from the menu at the top. You only need your name, email and a password.' },
       { h: 'I forgot my password. What should I do?', p: 'On the Log In page, type your email and click "Forgot password?". We will email you a link to set a new password.' },
-      { h: 'How do I delete my account?', p: 'Email us from the address you signed up with and we will delete your account and personal data.' },
+      { h: 'How do I delete my account?', p: 'Contact our Customer Support team from the email address you signed up with and we will delete your account and personal data.' },
     ],
     cta: { label: 'Go to My Account', to: '/account' },
   },
@@ -167,7 +164,7 @@ export const INFO_PAGES = {
     group: 'FAQ',
     title: 'Manage Deliveries',
     sections: [
-      { h: 'Can I change my delivery address?', p: 'Yes, before the order is shipped. Call us with your order number and the new address.' },
+      { h: 'Can I change my delivery address?', p: 'Yes, while the order is still Pending. Contact Customer Support with your order number and the new address.' },
       { h: 'I will not be home. What happens?', p: 'The delivery person will call you. They try up to 3 times before the parcel is returned to us.' },
       { h: 'Can someone else receive my parcel?', p: 'Yes. They just need to pay the Cash on Delivery amount.' },
       { h: 'My parcel is late.', p: 'Deliveries can be late during Eid or bad weather. If it has been more than 7 working days, please contact support.' },
@@ -179,8 +176,8 @@ export const INFO_PAGES = {
     title: 'Orders FAQ',
     sections: [
       { h: 'How do I know my order was placed?', p: 'You will see a confirmation with your order number right after checkout, and we will call you to confirm it.' },
-      { h: 'How can I track my order?', p: 'Log in and open My Account. Each order shows its status: Pending, Confirmed, Shipped, Delivered or Cancelled.' },
-      { h: 'Can I cancel my order?', p: 'Yes, any time before it is shipped. Call or email us with your order number.' },
+      { h: 'How can I track my order?', p: 'Log in and open My Account. Each order shows its status: Pending, Processing, Delivered or Cancelled.' },
+      { h: 'Can I cancel my order?', p: 'Yes, while it is still Pending. Contact Customer Support with your order number.' },
       { h: 'Can I use more than one promo code?', p: 'No, only one promo code can be used per order.' },
     ],
     cta: { label: 'View My Orders', to: '/account' },

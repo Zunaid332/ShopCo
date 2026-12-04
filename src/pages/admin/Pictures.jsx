@@ -15,10 +15,16 @@ export default function Pictures({ images, onChange, onError, max, size, small =
     e.target.value = '';
   };
 
+  // Accepts a web link, or "asset:p-name.webp" for a picture bundled in src/assets/img
   const addUrl = () => {
-    if (!/^https?:\/\//i.test(url.trim())) return onError('Image link must start with http:// or https://');
+    const value = url.trim();
+    if (value.startsWith('asset:')) {
+      if (!resolveImage(value)) return onError(`There is no bundled picture called "${value.slice(6)}".`);
+    } else if (!/^https:\/\/\S+$/i.test(value)) {
+      return onError('Image link must start with https:// (or use asset:p-name.webp for a bundled picture).');
+    }
     onError('');
-    onChange([...images, url.trim()].slice(0, max));
+    onChange([...images, value].slice(0, max));
     setUrl('');
   };
 
@@ -37,7 +43,8 @@ export default function Pictures({ images, onChange, onError, max, size, small =
       </div>
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={addFiles} />
       <div className="pform__url">
-        <input placeholder="or paste an image link (https://…)" value={url} onChange={(e) => setUrl(e.target.value)} />
+        <input placeholder="or paste an image link (https://…)" aria-label="Image link" value={url} onChange={(e) => setUrl(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addUrl(); } }} />
         <button type="button" className="btn btn--outline adm__small" onClick={addUrl}>Add link</button>
       </div>
     </>

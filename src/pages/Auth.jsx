@@ -67,7 +67,7 @@ export default function Auth({ mode }) {
           )}
           <label className="field">
             <span>Email</span>
-            <input type="email" value={form.email} onChange={set('email')} autoComplete="email" placeholder="you@example.com" />
+            <input type="email" value={form.email} onChange={set('email')} autoComplete="email" placeholder="Your email address" />
           </label>
           <label className="field">
             <span>Password</span>

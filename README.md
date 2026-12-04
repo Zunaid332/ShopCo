@@ -28,7 +28,9 @@ a database and a responsive layout.
 - **Cart** with a discount, a delivery fee and promo codes
 - **Checkout** with Cash on Delivery, as a guest or while logged in
 - **Sign up, log in and My Account**, where customers see their orders
-- **Admin panel** to manage orders (change status) and products (add, edit, delete)
+- **Admin panel** with a live dashboard (orders, pending, delivered, revenue, products), an orders list with
+  status filter and search (Pending → Processing → Delivered / Cancelled), and product management
+  (add, edit, delete, stock, discount, pictures by link or upload)
 - **Fully responsive** for phone, tablet and desktop
 
 ## Routes
@@ -56,7 +58,7 @@ ShopCo/
 │   ├── assets/          fonts, icons and images
 │   ├── components/      shared parts: Header, Footer, ProductCard, ...
 │   ├── context/         AuthContext, CartContext, ProductsContext
-│   ├── data/            sample products, reviews, districts, info page text
+│   ├── data/            built-in products, reviews, districts, info page text
 │   ├── hooks/           small reusable hooks
 │   ├── lib/             Firestore helpers for orders, products and images
 │   ├── pages/           one file per page (admin/, product/, shop/ for bigger pages)
@@ -119,13 +121,18 @@ The app uses three collections: `users`, `products` and `orders`.
 3. Change the `role` field from `customer` to `admin`.
 4. Log out and log in again. The account menu now shows **Admin Panel**.
 
-Until the `products` collection has data, the shop shows the sample products from `src/data/products.js`.
-In the admin panel, open **Products** and click **Import demo products** once to copy them into Firestore.
+Until the `products` collection has data, the shop shows the built-in products from `src/data/products.js`.
+In the admin panel, open **Products** and click **Import products** once to copy them into Firestore.
+Products that are already in Firestore are skipped, so pressing it twice does not create duplicates.
+
+The shop's phone number and email for the Customer Support page go in `SUPPORT` at the top of
+`src/data/infoPages.js`. Empty values are not shown.
 
 ## Known limitations
 
 - Cash on Delivery is the only payment method.
 - Order totals (discount, delivery fee, promo codes) are calculated in the browser, not on a server.
+- Stock is set by the admin and is not reduced automatically when an order is placed. A product with stock 0 shows "Out of Stock".
 - The product reviews are sample data.
 
 ## Author

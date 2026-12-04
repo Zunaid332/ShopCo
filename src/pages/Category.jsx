@@ -10,7 +10,7 @@ import chevron from '../assets/icons/chevron-down.svg';
 import arrowLeft from '../assets/icons/arrow-left.svg';
 import arrowRight from '../assets/icons/arrow-right.svg';
 import Filters from './shop/Filters';
-import { EMPTY_FILTERS } from './shop/filterDefaults';
+import { EMPTY_FILTERS, PRICE_MAX, PRICE_MIN } from './shop/filterDefaults';
 import './Category.css';
 
 const SORTS = [
@@ -63,7 +63,9 @@ export default function Category() {
       if (style && p.style !== style) return false;
       if (sale && !p.oldPrice) return false;
       if (q && !p.name.toLowerCase().includes(q.toLowerCase())) return false;
-      if (p.price < applied.price[0] || p.price > applied.price[1]) return false;
+      // the slider's ends are open, so products the admin prices below ৳500 or above ৳3,000 still show
+      if (applied.price[0] > PRICE_MIN && p.price < applied.price[0]) return false;
+      if (applied.price[1] < PRICE_MAX && p.price > applied.price[1]) return false;
       if (applied.colors.length && !p.filterColors.some((c) => applied.colors.includes(c))) return false;
       if (applied.size && !p.sizes.includes(applied.size)) return false;
       return true;

@@ -20,9 +20,13 @@ const Info = lazy(() => import('./pages/Info'));
 // Hash URLs for static hosts that can't send every path to index.html (npm run build:preview)
 const Router = import.meta.env.MODE === 'hash' ? HashRouter : BrowserRouter;
 
+// New page → start at the top. A link with a #hash (e.g. "Brands" → /#brands) scrolls to that section instead.
 function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -30,21 +34,14 @@ const Centered = ({ children }) => (
   <main className="container" style={{ padding: '96px 0', textAlign: 'center' }}>{children}</main>
 );
 
-// /account needs a logged-in customer; /admin needs a user whose role is "admin"
+// /account needs a logged-in customer; /admin needs a user whose users/{uid}.role is "admin".
+// Nothing is decided while the login and the role are still loading, so a refresh never bounces an admin.
 function Protected({ admin = false, children }) {
   const { user, loading, isAdmin } = useAuth();
   const location = useLocation();
   if (loading) return <Centered>Loading…</Centered>;
   if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
-  if (admin && !isAdmin) {
-    return (
-      <Centered>
-        <h1 className="display" style={{ fontSize: 32 }}>Admin only</h1>
-        <p style={{ margin: '12px 0 24px', color: 'var(--text-60)' }}>This page is only for the shop admin.</p>
-        <a href="/" className="btn btn--black">Back to Home</a>
-      </Centered>
-    );
-  }
+  if (admin && !isAdmin) return <Navigate to="/" replace />;
   return children;
 }
 
@@ -68,7 +65,7 @@ export default function App() {
                 <Route path="/account" element={<Protected><Account /></Protected>} />
                 <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
                 <Route path="/info/:slug" element={<Info />} />
-                <Route path="*"element={<Navigate to="/" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
             <Footer />
